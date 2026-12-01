@@ -82,19 +82,34 @@ h3 { font-size: 1.12rem; font-weight: 700; line-height: 1.25; }
   .btn-dark:hover { background: var(--canard-600); }
 }
 
+/* --- Bandeau « Maquette » ---------------------------------------------------------------------------------- */
+.ribbon {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 10px;
+  padding: max(6px, env(safe-area-inset-top)) var(--pad) 6px;
+  background: var(--canard-950); color: #c7d6d3; font-size: 0.8rem; line-height: 1.3; text-align: center;
+  border-bottom: 1px solid rgb(244 244 241 / 8%);
+}
+.ribbon-tag {
+  padding: 2px 8px; border-radius: 4px; background: var(--laiton); color: var(--canard-950);
+  font-size: 0.7rem; font-weight: 800; font-stretch: 118%; letter-spacing: 0.08em; text-transform: uppercase;
+}
+.ribbon a { color: var(--laiton-clair); font-weight: 700; }
+@media (max-width: 359px) { .ribbon { font-size: 0.72rem; gap: 6px; } .ribbon-tag { font-size: 0.64rem; padding: 2px 6px; } .brand-name { display: none; } }
+
 /* --- En-tête ---------------------------------------------------------------------------------------------- */
 .top {
   display: flex; align-items: center; gap: 12px;
-  padding: max(12px, env(safe-area-inset-top)) var(--pad) 12px;
+  padding: 12px var(--pad);
   background: var(--canard-900); color: var(--blanc);
 }
+.top-left { display: flex; align-items: center; gap: 12px; flex: 1; min-width: 0; }
 .brand { display: flex; align-items: center; gap: 10px; min-height: 44px; text-decoration: none; min-width: 0; }
 .brand img { border-radius: 10px; box-shadow: 0 0 0 1px rgb(244 244 241 / 14%); }
 .brand-name { font-size: 1.08rem; line-height: 1; white-space: nowrap; }
 .brand-name span { display: none; }
 .status {
   margin-left: auto; display: inline-flex; align-items: center; gap: 8px;
-  font-size: 0.8rem; font-weight: 600; color: var(--canard-200); text-align: right; line-height: 1.2;
+  font-size: 0.8rem; font-weight: 600; color: var(--canard-200); text-align: right; line-height: 1.2; white-space: nowrap;
 }
 .status-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--laiton-clair); flex: none; }
 .status[data-state="open"] .status-dot { background: #7fd19a; box-shadow: 0 0 0 4px rgb(127 209 154 / 18%); }
@@ -319,9 +334,11 @@ section.services, .zone, .tarifs, .proof { padding: 48px var(--pad); }
 @media (min-width: 900px) {
   :root { --pad: 48px; }
   body { font-size: 18px; }
-  .top { padding-top: 16px; padding-bottom: 16px; }
+  /* Deux moitiés, comme le premier écran : marque et état à gauche, menu centré au-dessus de la photo. */
+  .top { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); padding: 16px 0; }
+  .top-left { padding-left: var(--pad); }
   .status { margin-left: 28px; }
-  .top-nav { display: flex; gap: 18px; margin-left: auto; font-weight: 600; }
+  .top-nav { display: flex; justify-content: center; gap: clamp(28px, 3.4vw, 52px); font-weight: 600; }
   .top-nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 4px; text-decoration: none; color: #d6e4e1; }
   .top-nav a:hover { color: var(--blanc); }
   .hero { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); min-height: min(760px, calc(100vh - 72px)); }
@@ -353,6 +370,7 @@ section.services, .zone, .tarifs, .proof { padding: 48px var(--pad); }
 
 @media (min-width: 1440px) {
   .hero-text { padding-left: max(var(--pad), calc((100vw - 1440px) / 2 + 48px)); }
+  .top-left { padding-left: max(var(--pad), calc((100vw - 1440px) / 2 + 48px)); }
 }
 
 @media (prefers-reduced-motion: reduce) {
