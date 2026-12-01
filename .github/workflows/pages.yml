@@ -2,7 +2,8 @@
 name: Publication
 on:
   push:
-    branches: [main]
+    # feat/site-demo : publication avant fusion, pour le point de contrôle visuel (retiré avant la fusion).
+    branches: [main, feat/site-demo]
   workflow_dispatch:
 permissions:
   contents: read
