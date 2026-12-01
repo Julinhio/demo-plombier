@@ -13,6 +13,9 @@ sont des exemples, signalés comme tels sur la page.
   `:callback`, voir le README d'agent-faq).
 - Le numéro étant fictif, un tap sur « Appeler » ouvre une feuille qui explique ce que ferait le vrai site.
 
+Moteurs de recherche : `site/robots.txt` ferme le site à tous les robots sauf `AutomataFAQBot`, le lecteur de
+l'assistant (pas de balise `noindex` : le lecteur écarte les pages qui en portent une).
+
 Publication : GitHub Pages par le workflow `.github/workflows/pages.yml` (dossier `site/`).
 
 ## Photos
