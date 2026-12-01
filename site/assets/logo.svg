@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Ferrand Plomberie">
+  <rect width="64" height="64" rx="14" fill="#12413D"/>
+  <!-- Un F tracé comme un tuyau : montée, coude, barre haute terminée par un raccord ; barre du milieu plus courte. -->
+  <path d="M22 50V26a8 8 0 0 1 8-8h15" fill="none" stroke="#C98A1B" stroke-width="7" stroke-linecap="round"/>
+  <path d="M22 34h13" fill="none" stroke="#C98A1B" stroke-width="7" stroke-linecap="round"/>
+  <rect x="44" y="13" width="6" height="10" rx="1.6" fill="#E9C27A"/>
+</svg>

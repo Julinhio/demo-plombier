@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><title>Automata</title>
+<path d="M36 18H140A18 18 0 0 1 158 36V60A18 18 0 0 1 140 78H90A12 12 0 0 0 78 90V140A18 18 0 0 1 60 158H36A18 18 0 0 1 18 140V36A18 18 0 0 1 36 18Z" fill="#f2f5f0"/>
+<path d="M36 18H140A18 18 0 0 1 158 36V60A18 18 0 0 1 140 78H90A12 12 0 0 0 78 90V140A18 18 0 0 1 60 158H36A18 18 0 0 1 18 140V36A18 18 0 0 1 36 18Z" transform="rotate(180 128 128)" fill="#f2f5f0"/>
+<circle cx="128" cy="128" r="27" fill="#c9f25d"/>
+</svg>
