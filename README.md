@@ -1,13 +1,13 @@
 # demo-plombier
 
-Site de démonstration « site + assistant » pour un artisan plombier : **Ferrand Plomberie**, entreprise fictive à
+Site de démonstration « site + assistant » pour un artisan plombier : **Quentin Plomberie Chauffage**, à
 Montbrézac (ville inventée). Le numéro de téléphone appartient à la plage réservée à la fiction par l'Arcep ; les avis
 sont des exemples, signalés comme tels sur la page.
 
 - `site/` : la page publiée, HTML, CSS et JavaScript sans étape de build, conçue d'abord pour le téléphone.
-- L'assistant est la bulle de l'agent FAQ Automata (`ferrand-plomberie`, dépôt `agent-faq`) : il répond aux questions
+- L'assistant est la bulle de l'agent FAQ Automata (`quentin-plomberie`, dépôt `agent-faq`) : il répond aux questions
   (tarifs, urgences, zone, devis, paiement, garanties) et reçoit les demandes « Être rappelé ».
-- Le formulaire de devis envoie au même endroit (`POST /api/agents/ferrand-plomberie/requests`) : les demandes
+- Le formulaire de devis envoie au même endroit (`POST /api/agents/quentin-plomberie/requests`) : les demandes
   arrivent dans l'espace client de l'agent, page « Demandes ».
 - Les questions fréquentes de la page ouvrent la bulle et posent la question (événements `automata-faq:ask`,
   `:callback`, voir le README d'agent-faq).
