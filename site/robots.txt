@@ -1,0 +1,7 @@
+# Site de démonstration (entreprise fictive) : fermé aux moteurs de recherche.
+# Seul le lecteur de l'assistant Automata le lit, pour connaître les informations de la page.
+User-agent: AutomataFAQBot
+Allow: /
+
+User-agent: *
+Disallow: /

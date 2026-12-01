@@ -1,0 +1,386 @@
+/* Ferrand Plomberie : lettrage de camionnette. Vert canard, laiton, blanc mat. Conçu pour le téléphone d'abord. */
+
+@font-face {
+  font-family: "Archivo";
+  src: url("assets/fonts/archivo-latin.woff2") format("woff2");
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
+}
+
+:root {
+  --canard-950: #0a2422;
+  --canard-900: #0d302d;
+  --canard-800: #12413d;
+  --canard-600: #1d5d57;
+  --canard-200: #b9d3cf;
+  --laiton: #c98a1b;
+  --laiton-clair: #e6b65a;
+  --laiton-pale: #f5e6c6;
+  --blanc: #f4f4f1;
+  --blanc-pur: #ffffff;
+  --encre: #13201e;
+  --encre-douce: #3d4b48;
+  --trait: #d9dcd6;
+  --rouge: #b93a24;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --pad: 20px;
+  --radius: 14px;
+  color-scheme: light;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 16px; }
+body {
+  margin: 0;
+  font: 400 17px/1.55 "Archivo", ui-sans-serif, system-ui, sans-serif;
+  font-stretch: 100%;
+  color: var(--encre);
+  background: var(--blanc);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; text-underline-offset: 0.18em; text-decoration-thickness: 1.5px; }
+h1, h2, h3 { margin: 0; text-wrap: balance; }
+p { margin: 0; }
+::selection { background: var(--laiton-clair); color: var(--canard-950); }
+:focus-visible { outline: 3px solid var(--laiton); outline-offset: 3px; border-radius: 4px; }
+input, select, textarea, button { font: inherit; color: inherit; }
+
+.skip { position: absolute; left: -9999px; }
+.skip:focus { left: 12px; top: 12px; z-index: 50; background: var(--blanc-pur); padding: 10px 14px; border-radius: 10px; }
+
+/* --- Lettrage : la voix élargie de la camionnette -------------------------------------------------------------- */
+h1, h2, .number-link, .brand-name, .sheet-number, .fees dd, .price-table td {
+  font-stretch: 118%;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+h2 { font-size: clamp(1.65rem, 6.4vw, 2.6rem); line-height: 1.08; }
+h3 { font-size: 1.12rem; font-weight: 700; line-height: 1.25; }
+
+/* --- Boutons ---------------------------------------------------------------------------------------------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  min-height: 52px; padding: 12px 20px; border-radius: 12px; border: 0;
+  font-weight: 700; font-size: 1.02rem; text-decoration: none; cursor: pointer;
+  transition: transform 160ms var(--ease-out), background-color 160ms ease, box-shadow 160ms ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.btn:active { transform: scale(0.97); }
+.btn .i { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.btn-brass { background: var(--laiton); color: var(--canard-950); box-shadow: 0 1px 0 rgb(255 255 255 / 25%) inset, 0 8px 18px -10px rgb(0 0 0 / 55%); }
+.btn-line { background: transparent; color: var(--blanc); box-shadow: inset 0 0 0 1.5px rgb(244 244 241 / 55%); }
+.btn-dark { background: var(--canard-800); color: var(--blanc); }
+.btn-ghost { background: transparent; color: var(--encre); box-shadow: inset 0 0 0 1.5px var(--trait); }
+.btn-wide { width: 100%; }
+@media (hover: hover) and (pointer: fine) {
+  .btn-brass:hover { background: #d6962a; }
+  .btn-line:hover { box-shadow: inset 0 0 0 1.5px var(--blanc); }
+  .btn-dark:hover { background: var(--canard-600); }
+}
+
+/* --- Bandeau « Maquette » ---------------------------------------------------------------------------------- */
+.ribbon {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 10px;
+  padding: max(6px, env(safe-area-inset-top)) var(--pad) 6px;
+  background: var(--canard-950); color: #c7d6d3; font-size: 0.8rem; line-height: 1.3; text-align: center;
+  border-bottom: 1px solid rgb(244 244 241 / 8%);
+}
+.ribbon-tag {
+  padding: 2px 8px; border-radius: 4px; background: var(--laiton); color: var(--canard-950);
+  font-size: 0.7rem; font-weight: 800; font-stretch: 118%; letter-spacing: 0.08em; text-transform: uppercase;
+}
+.ribbon a { color: var(--laiton-clair); font-weight: 700; }
+@media (max-width: 359px) { .ribbon { font-size: 0.72rem; gap: 6px; } .ribbon-tag { font-size: 0.64rem; padding: 2px 6px; } .brand-name { display: none; } }
+
+/* --- En-tête ---------------------------------------------------------------------------------------------- */
+.top {
+  display: flex; align-items: center; gap: 12px;
+  padding: 12px var(--pad);
+  background: var(--canard-900); color: var(--blanc);
+}
+.top-left { display: flex; align-items: center; gap: 12px; flex: 1; min-width: 0; }
+.brand { display: flex; align-items: center; gap: 10px; min-height: 44px; text-decoration: none; min-width: 0; }
+.brand img { border-radius: 10px; box-shadow: 0 0 0 1px rgb(244 244 241 / 14%); }
+.brand-name { font-size: 1.08rem; line-height: 1; white-space: nowrap; }
+.brand-name span { display: none; }
+.status {
+  margin-left: auto; display: inline-flex; align-items: center; gap: 8px;
+  font-size: 0.8rem; font-weight: 600; color: var(--canard-200); text-align: right; line-height: 1.2; white-space: nowrap;
+}
+.status-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--laiton-clair); flex: none; }
+.status[data-state="open"] .status-dot { background: #7fd19a; box-shadow: 0 0 0 4px rgb(127 209 154 / 18%); }
+.status[data-state="closed"] .status-dot { background: #8aa39f; }
+.top-nav { display: none; }
+
+/* --- Premier écran ---------------------------------------------------------------------------------------- */
+.hero { background: var(--canard-800); color: var(--blanc); }
+.hero-text { padding: 26px var(--pad) 30px; }
+.hero h1 { font-size: clamp(2.35rem, 10.5vw, 4.6rem); line-height: 0.98; letter-spacing: -0.03em; }
+.hero-lead { margin-top: 16px; font-size: 1.04rem; color: #d6e4e1; max-width: 36ch; }
+
+.number { position: relative; margin-top: 26px; padding-bottom: 14px; }
+.number-label { font-size: 0.86rem; font-weight: 600; color: var(--laiton-clair); }
+.number-link {
+  display: inline-block; margin-top: 2px; padding: 4px 0;
+  font-size: clamp(2.05rem, 9.6vw, 4rem); line-height: 1.05; color: var(--blanc);
+  text-decoration: none; font-variant-numeric: tabular-nums; white-space: nowrap;
+}
+/* Filet laiton sous le numéro, comme la bande adhésive d'une camionnette : il se trace une fois, au chargement. */
+.pinstripe {
+  position: absolute; left: 0; right: 0; bottom: 0; height: 6px;
+  background: linear-gradient(var(--laiton), var(--laiton)) top / 100% 3px no-repeat, linear-gradient(var(--laiton), var(--laiton)) left bottom / 62% 1.5px no-repeat;
+  clip-path: inset(0 0 0 0);
+  transition: clip-path 900ms var(--ease-out) 200ms;
+}
+.js-motion .pinstripe:not(.is-drawn) { clip-path: inset(0 100% 0 0); }
+
+.hero-actions { display: grid; gap: 10px; margin-top: 26px; }
+.hero-note { margin-top: 14px; font-size: 0.86rem; color: var(--canard-200); }
+.hero-photo { margin: 0; }
+.hero-photo img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: 58% 40%; }
+
+/* --- Fuite ------------------------------------------------------------------------------------------------ */
+.leak { background: var(--laiton-pale); padding: 30px var(--pad) 32px; }
+.leak h2 { font-size: clamp(1.45rem, 5.8vw, 2.1rem); color: var(--canard-950); }
+.leak-steps { list-style: none; margin: 18px 0 0; padding: 0; counter-reset: etape; display: grid; gap: 14px; }
+.leak-steps li { counter-increment: etape; display: grid; grid-template-columns: 34px 1fr; gap: 12px; align-items: start; color: var(--encre-douce); }
+.leak-steps p { padding-top: 5px; }
+.leak-steps li::before {
+  content: counter(etape); display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%;
+  background: var(--canard-800); color: var(--laiton-clair); font-weight: 800; font-stretch: 118%;
+}
+.leak-steps strong { color: var(--encre); }
+.leak-steps a { color: var(--rouge); font-weight: 800; white-space: nowrap; }
+
+/* --- Services --------------------------------------------------------------------------------------------- */
+section.services, .zone, .tarifs, .proof { padding: 48px var(--pad); }
+.service-list { list-style: none; margin: 26px 0 0; padding: 0; display: grid; gap: 30px; }
+.service { display: grid; gap: 14px; }
+.service img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--radius); }
+.service h3 { font-size: 1.3rem; font-stretch: 112%; font-weight: 800; letter-spacing: -0.01em; }
+.service p { margin-top: 6px; color: var(--encre-douce); }
+.service .price { margin-top: 10px; font-size: 0.95rem; color: var(--canard-800); }
+.service .price b { font-weight: 800; }
+
+/* --- Assistant -------------------------------------------------------------------------------------------- */
+.assistant { background: var(--canard-900); color: var(--blanc); padding: 48px var(--pad) 44px; }
+.assistant-text p { margin-top: 14px; color: #d0dfdc; max-width: 46ch; }
+.asks { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+.ask {
+  border: 0; border-radius: 999px; padding: 11px 16px; min-height: 44px; text-align: left;
+  background: rgb(244 244 241 / 8%); box-shadow: inset 0 0 0 1px rgb(244 244 241 / 22%);
+  color: var(--blanc); font-size: 0.97rem; font-weight: 600; cursor: pointer;
+  transition: transform 160ms var(--ease-out), background-color 160ms ease, box-shadow 160ms ease;
+}
+.ask:active { transform: scale(0.97); }
+@media (hover: hover) and (pointer: fine) {
+  .ask:hover { background: rgb(201 138 27 / 22%); box-shadow: inset 0 0 0 1px var(--laiton); }
+}
+.assistant-foot { margin-top: 20px; font-size: 0.84rem; color: var(--canard-200); }
+
+/* --- Zone ------------------------------------------------------------------------------------------------- */
+.zone-text p { margin-top: 14px; color: var(--encre-douce); max-width: 52ch; }
+.fees { margin: 22px 0 0; display: grid; gap: 0; border-top: 1.5px solid var(--encre); }
+.fees div { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--trait); }
+.fees dt { color: var(--encre-douce); }
+.fees dd { margin: 0; font-size: 1.3rem; font-variant-numeric: tabular-nums; }
+.fine { margin-top: 12px; font-size: 0.86rem; color: var(--encre-douce); }
+.map { margin: 28px 0 0; background: var(--blanc-pur); border-radius: var(--radius); padding: 10px; box-shadow: 0 10px 30px -22px rgb(19 32 30 / 60%); }
+.map svg { display: block; width: 100%; height: auto; font-family: "Archivo", sans-serif; }
+.ring { fill: none; stroke: var(--canard-600); }
+.ring-25 { fill: rgb(29 93 87 / 7%); stroke-dasharray: 5 6; stroke-width: 1.5; }
+.ring-15 { fill: rgb(29 93 87 / 9%); stroke-width: 1.5; }
+.ring-label { font-size: 11px; font-weight: 700; fill: var(--canard-600); text-anchor: middle; }
+.river { fill: none; stroke: #7fb4c9; stroke-width: 7; stroke-linecap: round; opacity: 0.75; }
+.river-label { font-size: 11px; font-style: italic; fill: #3f7d93; }
+.town circle { fill: var(--canard-800); }
+.town text { font-size: 11px; font-weight: 600; fill: var(--encre); text-anchor: middle; paint-order: stroke; stroke: var(--blanc-pur); stroke-width: 4px; stroke-linejoin: round; }
+.town.home circle { fill: var(--laiton); stroke: var(--canard-900); stroke-width: 3; }
+.town.home text { font-size: 14px; font-weight: 800; font-stretch: 118%; }
+
+/* --- Tarifs et devis -------------------------------------------------------------------------------------- */
+.tarifs { background: var(--blanc-pur); }
+.lead { margin-top: 14px; color: var(--encre-douce); max-width: 56ch; }
+.price-table { width: 100%; margin-top: 22px; border-collapse: collapse; border-top: 1.5px solid var(--encre); }
+.price-table th, .price-table td { padding: 13px 0; border-bottom: 1px solid var(--trait); vertical-align: baseline; }
+.price-table th { text-align: left; font-weight: 500; color: var(--encre-douce); padding-right: 16px; }
+.price-table td { text-align: right; white-space: nowrap; font-size: 1.08rem; font-variant-numeric: tabular-nums; }
+
+.quote { margin-top: 40px; padding: 24px 20px; border-radius: 18px; background: var(--canard-800); color: var(--blanc); display: grid; gap: 14px; }
+.quote h3 { font-size: 1.6rem; font-stretch: 118%; font-weight: 800; letter-spacing: -0.02em; }
+.quote-lead { color: #d0dfdc; margin-top: -4px; }
+.quote .fine { color: var(--canard-200); margin-top: 0; text-align: center; }
+.needs { border: 0; margin: 4px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.needs legend { padding: 0; margin-bottom: 8px; font-weight: 700; font-size: 0.95rem; }
+.needs label { position: relative; }
+.needs input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.needs span {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 8px 15px; border-radius: 999px;
+  box-shadow: inset 0 0 0 1px rgb(244 244 241 / 30%); font-weight: 600; font-size: 0.95rem;
+  transition: background-color 160ms ease, color 160ms ease, box-shadow 160ms ease;
+}
+.needs input:checked + span { background: var(--laiton); color: var(--canard-950); box-shadow: none; }
+.needs input:focus-visible + span { outline: 3px solid var(--laiton-clair); outline-offset: 2px; }
+.field { display: grid; gap: 6px; font-weight: 700; font-size: 0.95rem; }
+.field .opt { font-weight: 400; color: var(--canard-200); }
+.field input, .field select, .field textarea {
+  width: 100%; min-height: 50px; padding: 12px 14px; border: 0; border-radius: 12px;
+  background: var(--blanc-pur); color: var(--encre); font-size: 16px; font-weight: 400;
+  box-shadow: inset 0 0 0 1px var(--trait);
+}
+.field textarea { resize: vertical; min-height: 96px; }
+.field input:focus, .field select:focus, .field textarea:focus { outline: 3px solid var(--laiton); outline-offset: 0; }
+.field [aria-invalid="true"] { box-shadow: inset 0 0 0 2px #ff9a86; }
+.trap { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.form-error { color: #ffc3b6; font-weight: 700; }
+.form-error:empty { display: none; }
+.quote-done { display: grid; gap: 12px; }
+.quote-done h3 { color: var(--laiton-clair); }
+.quote-done p { color: #d6e4e1; }
+
+/* --- Avis et fiche ---------------------------------------------------------------------------------------- */
+.sample-note { margin-top: 10px; font-size: 0.86rem; color: var(--encre-douce); font-style: italic; }
+.proof-grid { display: grid; gap: 34px; margin-top: 24px; }
+.reviews { list-style: none; margin: 0; padding: 0; display: grid; gap: 22px; }
+.reviews li { padding-top: 16px; border-top: 1.5px solid var(--encre); }
+.reviews blockquote { margin: 0; font-size: 1.12rem; line-height: 1.45; font-weight: 500; }
+.reviews blockquote::before { content: "« "; color: var(--laiton); font-weight: 800; }
+.reviews blockquote::after { content: " »"; color: var(--laiton); font-weight: 800; }
+.who { margin-top: 10px; font-size: 0.9rem; font-weight: 700; color: var(--canard-600); }
+
+.listing-kind { font-size: 0.86rem; font-weight: 700; color: var(--encre-douce); margin-bottom: 10px; }
+.listing-card {
+  background: var(--blanc-pur); border-radius: 16px; padding: 18px; font-family: Roboto, Arial, ui-sans-serif, sans-serif;
+  box-shadow: 0 1px 2px rgb(60 64 67 / 30%), 0 2px 6px 2px rgb(60 64 67 / 12%);
+}
+.listing-card h3 { font: 400 1.45rem/1.2 Roboto, Arial, sans-serif; color: #202124; letter-spacing: 0; }
+.rating { display: flex; align-items: center; gap: 6px; margin-top: 6px; color: #4d5156; font-size: 0.92rem; }
+.rating b { color: #202124; font-weight: 500; }
+.stars { width: 82px; height: 15px; fill: #fbbc04; }
+.listing-meta, .listing-hours { margin-top: 4px; color: #4d5156; font-size: 0.92rem; }
+.listing-hours [data-listing-open] { color: #188038; font-weight: 500; }
+.listing-hours [data-listing-open].is-closed { color: #d93025; }
+.listing-actions { display: flex; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
+.listing-actions a {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 8px 14px; border-radius: 999px; text-decoration: none;
+  color: #0b57d0; font-size: 0.9rem; font-weight: 500; box-shadow: inset 0 0 0 1px #c4c7c5;
+}
+.listing-actions svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+/* --- Garanties --------------------------------------------------------------------------------------------- */
+.trust { background: var(--canard-950); color: #cfdcd9; padding: 34px var(--pad); }
+.trust ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.trust li { padding-left: 18px; position: relative; }
+.trust li::before { content: ""; position: absolute; left: 0; top: 0.62em; width: 8px; height: 8px; background: var(--laiton); border-radius: 2px; }
+.trust b { color: var(--blanc); }
+
+/* --- Pied de page ------------------------------------------------------------------------------------------ */
+.foot { background: var(--canard-950); color: #b8c8c5; padding: 10px var(--pad) calc(110px + env(safe-area-inset-bottom)); border-top: 1px solid rgb(244 244 241 / 10%); font-size: 0.95rem; }
+.foot-main { display: grid; gap: 16px; padding-top: 24px; }
+.foot-brand { display: flex; align-items: center; gap: 10px; color: var(--blanc); font-weight: 800; font-stretch: 118%; font-size: 1.1rem; }
+.foot-brand img { border-radius: 8px; }
+.foot a { color: var(--laiton-clair); font-weight: 700; }
+.made { margin-top: 26px; padding-top: 16px; border-top: 1px solid rgb(244 244 241 / 10%); display: grid; gap: 8px; }
+.made-by { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; justify-self: start; color: var(--blanc) !important; font-weight: 700; text-decoration: none; }
+.made-by img { border-radius: 6px; }
+@media (hover: hover) and (pointer: fine) { .made-by:hover { text-decoration: underline; } }
+.demo-note { font-size: 0.82rem; color: #8fa6a2; }
+.credits { margin-top: 6px; font-size: 0.78rem; color: #7d9692; }
+
+/* --- Barre d'action téléphone ------------------------------------------------------------------------------ */
+.dock {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 30;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+  padding: 10px 88px calc(10px + env(safe-area-inset-bottom)) 12px;
+  background: var(--canard-900);
+  box-shadow: 0 -10px 30px -18px rgb(0 0 0 / 60%);
+  transform: translateY(110%); transition: transform 260ms var(--ease-drawer);
+}
+.dock .btn { min-height: 50px; padding: 10px 12px; font-size: 0.98rem; }
+.dock.is-shown { transform: none; }
+
+/* --- Feuille « numéro fictif » ----------------------------------------------------------------------------- */
+.sheet { position: fixed; inset: 0; z-index: 2147483600; }
+.sheet[hidden] { display: none; }
+.sheet-scrim { position: absolute; inset: 0; background: rgb(10 36 34 / 55%); opacity: 0; transition: opacity 220ms ease; }
+.sheet-panel {
+  position: absolute; left: 0; right: 0; bottom: 0; padding: 26px var(--pad) calc(22px + env(safe-area-inset-bottom));
+  background: var(--blanc-pur); border-radius: 22px 22px 0 0; box-shadow: 0 -20px 50px -20px rgb(0 0 0 / 45%);
+  transform: translateY(100%); transition: transform 300ms var(--ease-drawer);
+}
+.sheet-panel:focus { outline: none; }
+.sheet.is-open .sheet-scrim { opacity: 1; }
+.sheet.is-open .sheet-panel { transform: none; }
+.sheet-number { font-size: 1.9rem; color: var(--canard-800); font-variant-numeric: tabular-nums; }
+.sheet h2 { margin-top: 10px; font-size: 1.35rem; }
+.sheet p:not(.sheet-number) { margin-top: 8px; color: var(--encre-douce); }
+.sheet-actions { display: grid; gap: 10px; margin-top: 20px; }
+
+/* --- Tablette et ordinateur ------------------------------------------------------------------------------- */
+@media (min-width: 600px) {
+  :root { --pad: 32px; }
+  .brand-name span { display: inline; }
+  .hero-actions { grid-template-columns: auto auto; justify-content: start; }
+  .service { grid-template-columns: 220px 1fr; gap: 22px; align-items: start; }
+  .service img { aspect-ratio: 4 / 3; }
+  .quote { padding: 32px; grid-template-columns: 1fr 1fr; column-gap: 16px; }
+  .quote > h3, .quote > .quote-lead, .quote > .needs, .quote > .field:last-of-type, .quote > .form-error, .quote > .btn, .quote > .fine { grid-column: 1 / -1; }
+}
+
+@media (min-width: 900px) {
+  :root { --pad: 48px; }
+  body { font-size: 18px; }
+  /* Deux moitiés, comme le premier écran : marque et état à gauche, menu centré au-dessus de la photo. */
+  .top { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); padding: 16px 0; }
+  .top-left { padding-left: var(--pad); }
+  .status { margin-left: 28px; }
+  .top-nav { display: flex; justify-content: center; gap: clamp(28px, 3.4vw, 52px); font-weight: 600; }
+  .top-nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 4px; text-decoration: none; color: #d6e4e1; }
+  .top-nav a:hover { color: var(--blanc); }
+  .hero { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); min-height: min(760px, calc(100vh - 72px)); }
+  .hero-text { padding: clamp(48px, 7vw, 96px) var(--pad); align-self: center; }
+  .hero-lead { max-width: 44ch; font-size: 1.1rem; }
+  .hero-photo { position: relative; }
+  .hero-photo picture, .hero-photo img { position: absolute; inset: 0; width: 100%; height: 100%; aspect-ratio: auto; }
+  .leak { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 48px; align-items: start; padding-top: 40px; padding-bottom: 40px; }
+  .leak-steps { margin-top: 0; }
+  section.services, .zone, .tarifs, .proof { padding-top: 88px; padding-bottom: 88px; }
+  .services > h2, .tarifs > h2, .proof > h2 { max-width: 18ch; }
+  .service-list { grid-template-columns: 1fr 1fr; column-gap: 48px; row-gap: 48px; }
+  .assistant { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 64px; padding: 88px var(--pad); align-items: start; }
+  .asks { margin-top: 6px; flex-direction: column; align-items: flex-start; }
+  .assistant-foot { grid-column: 1 / -1; }
+  .zone { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 64px; align-items: center; }
+  .map { margin-top: 0; }
+  .tarifs { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 64px; align-items: start; }
+  .tarifs > h2, .tarifs > .lead, .tarifs > .price-table, .tarifs > .fine { grid-column: 1; }
+  .quote { grid-column: 2; grid-row: 1 / span 4; margin-top: 0; }
+  .proof-grid { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 64px; align-items: start; }
+  .trust ul { grid-template-columns: repeat(4, 1fr); gap: 28px; }
+  .foot { padding-bottom: 40px; }
+  .foot-main { grid-template-columns: 1.2fr 1fr 1fr; }
+  .dock { display: none; }
+  .sheet-panel { left: 50%; right: auto; top: 50%; bottom: auto; width: 440px; border-radius: 22px; translate: -50% -50%; transform: translateY(12px) scale(0.98); opacity: 0; transition: transform 260ms var(--ease-out), opacity 200ms ease; }
+  .sheet.is-open .sheet-panel { transform: none; opacity: 1; }
+}
+
+@media (min-width: 1440px) {
+  .hero-text { padding-left: max(var(--pad), calc((100vw - 1440px) / 2 + 48px)); }
+  .top-left { padding-left: max(var(--pad), calc((100vw - 1440px) / 2 + 48px)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .btn:active, .ask:active { transform: none; }
+  .pinstripe { transition: none; }
+  .js-motion .pinstripe:not(.is-drawn) { clip-path: inset(0 0 0 0); }
+  .dock, .sheet-panel { transition: opacity 200ms ease; }
+  .dock { transform: none; opacity: 0; pointer-events: none; }
+  .dock.is-shown { opacity: 1; pointer-events: auto; }
+  .sheet-panel { transform: none; opacity: 0; }
+  .sheet.is-open .sheet-panel { opacity: 1; }
+}
