@@ -1,7 +1,7 @@
-// Ferrand Plomberie, site de démonstration : quelques comportements, sans dépendance.
+// Quentin Plomberie Chauffage, site de démonstration : quelques comportements, sans dépendance.
 (() => {
   'use strict';
-  const AGENT = 'ferrand-plomberie';
+  const AGENT = 'quentin-plomberie';
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const root = document.documentElement;
 
@@ -185,7 +185,7 @@
         const title = document.createElement('h3');
         title.textContent = `C’est envoyé, ${name}.`;
         const text = document.createElement('p');
-        text.textContent = 'Arnaud a reçu votre demande et vous rappelle au plus vite, souvent dans l’heure en journée.';
+        text.textContent = 'Quentin a reçu votre demande et vous rappelle au plus vite, souvent dans l’heure en journée.';
         done.append(title, text);
         form.replaceChildren(done);
         done.focus();

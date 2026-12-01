@@ -10,7 +10,7 @@ Outil de développement, jamais publié (le site publié est le dossier `site/`)
 - STORY : en cinq secondes, le visiteur sait qui (plombier chauffagiste), où (Montbrézac + 25 km), et peut appeler ou
   poser une question ; il vérifie les prix, la zone et les avis, puis appelle, demande un rappel ou un devis.
 - FIRST VIEWPORT (390 × 844) : barre logo + état ouvert/fermé à l'heure de Paris ; bloc vert canard avec le titre en
-  lettrage, une phrase, le numéro géant souligné du filet laiton, « Appeler Arnaud » (laiton, pleine largeur) puis
+  lettrage, une phrase, le numéro géant souligné du filet laiton, « Appeler Quentin » (laiton, pleine largeur) puis
   « Poser une question » (contour) ; la photo de l'artisan au travail commence sous la ligne de flottaison.
 - FORM : seed: none (unavailable) — le binaire d'Impeccable n'a pas été exécuté (alerte Snyk « Critical Risk » à
   l'installation) ; direction dérivée à la main, validée au point de contrôle par Julien.
